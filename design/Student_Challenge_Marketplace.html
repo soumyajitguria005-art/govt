@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Challenge Marketplace — Purba Medinipur District Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7c4c87287a77350d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B3A67',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#0B3A67',
+        'secondary': '#155A91',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F0F6FB',
+        'on-secondary-container': '#0B3A67',
+        'gov-green': '#16834A',
+        'on-gov-green': '#FFFFFF',
+        'gov-green-container': '#E9F7EF',
+        'on-gov-green-container': '#0D532E',
+        'saffron': '#F2A900',
+        'on-saffron': '#1A1C1F',
+        'saffron-container': '#FEF6E0',
+        'on-saffron-container': '#6B4800',
+        'surface': '#FFFFFF',
+        'on-surface': '#252B33',
+        'surface-low': '#F5F6F7',
+        'surface-blue': '#F0F6FB',
+        'on-surface-variant': '#4A5568',
+        'outline': '#D5DEE7',
+        'outline-strong': '#94A3B8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'bengali-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Government Utility Bar -->
+    <div class="bg-surface-low border-b border-outline">
+      <div class="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl py-2 flex flex-wrap items-center justify-between gap-sm">
+        <div class="flex flex-wrap items-center gap-md text-on-surface-variant">
+          <a href="#main-content" class="font-label text-label-sm hover:text-primary" data-design-text-token="label-sm">Skip to Main Content</a>
+          <span class="text-outline-strong" aria-hidden="true">|</span>
+          <a href="../about/About.html#accessibility" class="font-label text-label-sm hover:text-primary" data-design-text-token="label-sm">Screen Reader Access</a>
+          <span class="text-outline-strong" aria-hidden="true">|</span>
+          <a href="../about/About.html#accessibility" class="font-label text-label-sm hover:text-primary" data-design-text-token="label-sm">Accessibility Statement</a>
+        </div>
+        <div class="flex items-center gap-md">
+          <div class="flex items-center border border-outline rounded-sm bg-surface overflow-hidden">
+            <button type="button" class="px-2 py-0.5 font-label text-label-sm text-on-surface hover:bg-surface-blue border-r border-outline" data-design-text-token="label-sm">A-</button>
+            <button type="button" class="px-2 py-0.5 font-label text-label-sm bg-primary text-on-primary border-r border-outline" data-design-text-token="label-sm">A</button>
+            <button type="button" class="px-2 py-0.5 font-label text-label-sm text-on-surface hover:bg-surface-blue" data-design-text-token="label-sm">A+</button>
+          </div>
+          <div class="flex items-center border border-outline rounded-sm bg-surface overflow-hidden">
+            <button type="button" class="px-2.5 py-0.5 font-label text-label-sm bg-primary text-on-primary" data-design-text-token="label-sm">English</button>
+            <button type="button" class="px-2.5 py-0.5 font-label text-label-sm text-on-surface hover:bg-surface-blue" data-design-text-token="label-sm">বাংলা</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Government Header -->
+    <header class="bg-surface border-b border-outline">
+      <div class="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl py-md flex items-center justify-between gap-md">
+        <a href="../home/Home.html" class="flex items-center gap-md">
+          <div class="w-14 h-14 rounded-full border-2 border-primary bg-surface-blue flex flex-col items-center justify-center shrink-0 text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">account_balance</span>
+            <span class="font-label text-label-sm leading-none">WB</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Government of West Bengal</span>
+            <span class="font-headline text-headline-lg text-primary leading-tight" data-design-text-token="headline-lg">Purba Medinipur District</span>
+            <div class="flex items-center gap-sm mt-0.5">
+              <span class="w-1 h-4 bg-saffron inline-block shrink-0" aria-hidden="true"></span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Needs-to-Action Network</span>
+            </div>
+          </div>
+        </a>
+        <div class="flex items-center gap-md">
+          <div class="hidden md:flex items-center gap-sm px-3 py-1.5 rounded bg-gov-green-container border border-gov-green/20 text-on-gov-green-container">
+            <span class="material-symbols-outlined text-[20px] text-gov-green" aria-hidden="true">eco</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">District Citizen Portal</span>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;mobile-menu&#39;).classList.toggle(&#39;hidden&#39;)" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline bg-surface text-primary" aria-label="Toggle navigation menu">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Navigation Bar -->
+    <nav class="bg-primary text-on-primary relative z-30" aria-label="Main navigation">
+      <div class="max-w-[1440px] mx-auto px-md md:px-lg xl:px-2xl">
+        <ul class="hidden lg:flex items-center justify-between gap-xs">
+          <li><a href="../home/Home.html" class="inline-flex items-center gap-1.5 px-2 py-3.5 font-label text-label-md whitespace-nowrap border-b-4 border-transparent hover:bg-secondary text-on-primary" data-design-text-token="\&#34;label-md\&#34;"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span><span>Home</span></a></li>
+          <li><a href="../about/About.html" class="inline-flex items-center gap-1.5 px-2 py-3.5 font-label text-label-md whitespace-nowrap border-b-4 border-transparent hover:bg-secondary text-on-primary" data-design-text-token="\&#34;label-md\&#34;"><span>About</span></a></li>
+          <li><a href="../home/Home.html#choose-role" class="inline-flex items-center gap-1 px-2 py-3.5 font-label text-label-md whitespace-nowrap border-b-4 border-transparent hover:bg-secondary text-on-primary" data-design-text-token="\&#34;label-md\&#34;"><span>Beneficiary Services</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span></a></li>
+          <li><a href="../community-problems/CommunityProblems.html" class="inline-flex items-center gap-1.5 px-2 py-3.5 font-label text-label-md whitespace-nowrap border-b-4 border-transparent hover:bg-secondary text-on-primary" data-design-text-token="\&#34;label-md\&#34;"><span>Community Problems</span></a></li>
+          <li><a href="../student-challenges/StudentChallengeMarketplace.html" class="inline-flex items-center gap-1.5 px-2 py-3.5 font-label text-label-md whitespace-nowrap border-b-4 border-saffron bg-secondary/40 text-on-primary" aria-current="page" data-design-text-token="\&#34;label-md\&#34;"><span>Student Challenge Marketplace</span></a></li>
+          <li><a href="../home/Home.html#school-village" class="inline-flex items-center gap-1.5 px-2 py-3.5 font-label text-label-md whitespace-nowrap border-b-4 border-transparent hover:bg-secondary text-on-primary" data-design-text-token="\&#34;label-md\&#34;"><span>School–Village Programme</span></a></li>
+          <li><a href="../knowledge-opportunities/KnowledgeOpportunities.html" class="inline-flex items-center gap-1.5 px-2 py-3.5 font-label text-label-md whitespace-nowrap border-b-4 border-transparent hover:bg-secondary text-on-primary" data-design-text-token="\&#34;label-md\&#34;"><span>Knowledge &amp; Opportunities</span></a></li>
+          <li><a href="../contact/Contact.html" class="inline-flex items-center gap-1.5 px-2 py-3.5 font-label text-label-md whitespace-nowrap border-b-4 border-transparent hover:bg-secondary text-on-primary" data-design-text-token="\&#34;label-md\&#34;"><span>Contact</span></a></li>
+        </ul>
+        <div id="mobile-menu" class="hidden lg:hidden py-sm border-t border-secondary">
+          <ul class="flex flex-col gap-xs">
+            <li><a href="../home/Home.html" class="block px-md py-2.5 rounded hover:bg-secondary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Home</a></li>
+            <li><a href="../about/About.html" class="block px-md py-2.5 rounded hover:bg-secondary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">About</a></li>
+            <li><a href="../community-problems/CommunityProblems.html" class="block px-md py-2.5 rounded hover:bg-secondary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Community Problems</a></li>
+            <li><a href="../student-challenges/StudentChallengeMarketplace.html" class="block px-md py-2.5 rounded bg-secondary text-on-primary font-label text-label-lg border-l-4 border-saffron" data-design-text-token="label-lg">Student Challenge Marketplace</a></li>
+            <li><a href="../knowledge-opportunities/KnowledgeOpportunities.html" class="block px-md py-2.5 rounded hover:bg-secondary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Knowledge &amp; Opportunities</a></li>
+            <li><a href="../contact/Contact.html" class="block px-md py-2.5 rounded hover:bg-secondary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main-content" class="flex-1">
+      <section class="bg-surface-blue border-b border-outline">
+        <div class="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl py-lg">
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-primary mb-2" data-design-text-token="display-lg">Student Challenge Marketplace</h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose mb-4" data-design-text-token="body-lg">
+            Real problems from our communities, open for student innovation.
+          </p>
+          <div class="p-4 rounded bg-surface border border-outline max-w-3xl">
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+              <strong>Open to all practical disciplines:</strong> Student solutions may take the form of software, hardware, field research, agricultural practices, market studies, educational methods, or other practical community approaches.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-xl">
+        <div class="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl">
+          <!-- Search & Filter Bar -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-lg">
+            <div class="relative flex items-center w-full md:w-96">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" id="challenge-search" oninput="filterChallenges()" placeholder="Search challenges by title or block..." class="w-full rounded border border-outline bg-surface pl-10 pr-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setCategory(&#39;All&#39;)" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">All Categories</button>
+              <button type="button" onclick="setCategory(&#39;Agriculture&#39;)" class="px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-blue font-label text-label-md" data-design-text-token="label-md">Agriculture</button>
+              <button type="button" onclick="setCategory(&#39;Fisheries&#39;)" class="px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-blue font-label text-label-md" data-design-text-token="label-md">Fisheries</button>
+              <button type="button" onclick="setCategory(&#39;Local Business&#39;)" class="px-3 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-blue font-label text-label-md" data-design-text-token="label-md">Local Business</button>
+            </div>
+          </div>
+
+          <!-- Challenge Cards Grid -->
+          <div id="challenge-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+            <!-- Challenge 1 -->
+            <article data-category="Agriculture" class="flex flex-col h-full bg-surface border border-outline rounded-md overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCp9FieD8r7BOjqp6AU6TJXX_atMc6Tmt0fpibBwm1M_kjSzcpskk9xCQeVZ1bH420qlt1hSG1bI2fCXAb0RzbYqdvkfvLi3wATg3p27UkgwjS3MMsuDcJSrgZGGR3JCnjcZ63UnGzk3vjhyojvchZtTjtQauV2lXcFjWwVMa3Arfkwt6Rp452a_YwZmMaEziA4MQe92tESW5N15_Ux4NH4YCP0IbwoU5oLyyOKuR7qeOgkEYVvhZipb8WDpNw" alt="Irrigation pipe supplying water to green paddy fields" class="w-full h-48 object-cover border-b border-outline" data-stitch-original-src="5e2f1e7ff54b798f===../../images/challenge_irrigation.jpg">
+              <div class="flex flex-col flex-1 p-6">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-sm bg-gov-green-container text-on-gov-green-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                  <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Agriculture</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-primary mb-2" data-design-text-token="headline-sm">Improve Irrigation Access</h2>
+                <p class="font-body text-body-md text-on-surface-variant flex-1 mb-4" data-design-text-token="body-md">
+                  Explore low-cost and practical solutions for better and more reliable irrigation in villages.
+                </p>
+                <div class="flex items-center gap-1.5 text-on-surface-variant mb-4 font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span>Egra-I &amp; Contai Blocks, Purba Medinipur</span>
+                </div>
+                <a href="../challenge-detail/ChallengeDetail.html" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                  <span>View Challenge</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Challenge 2 -->
+            <article data-category="Fisheries" class="flex flex-col h-full bg-surface border border-outline rounded-md overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLtV2DkduvB_M65LlvgbC1KYigdOfObvEAgjZ5XoOlVsVbwB_mmjUY_2EnjRKhVHidDsTc2PWeIgZ8IK-WOWuSJna-Nkp-TOC4H68jCoUK2m4Y-cfWg_HjbyHTEMv8Ocxexq5WqgxFOjL7RzMXE0uxq1WeWdUGNh1B1sAAuXAI2tWIxai-KAsKZn5UtinQTFs1B1Vo_ETF0E7etMgwrEkQvk5FIEwJqPME65kvWGeWTcYEsbgfSBBh" alt="Rural aquaculture pond surrounded by trees" class="w-full h-48 object-cover border-b border-outline" data-stitch-original-src="26e3e3a7f517b18a===../../images/challenge_pond.jpg">
+              <div class="flex flex-col flex-1 p-6">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-sm bg-gov-green-container text-on-gov-green-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                  <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Fisheries</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-primary mb-2" data-design-text-token="headline-sm">Pond Water Quality Monitoring</h2>
+                <p class="font-body text-body-md text-on-surface-variant flex-1 mb-4" data-design-text-token="body-md">
+                  Develop simple and affordable ways to monitor and maintain pond water quality.
+                </p>
+                <div class="flex items-center gap-1.5 text-on-surface-variant mb-4 font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span>Deshapran &amp; Ramnagar Blocks</span>
+                </div>
+                <a href="../challenge-detail/ChallengeDetail.html" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                  <span>View Challenge</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Challenge 3 -->
+            <article data-category="Local Business" class="flex flex-col h-full bg-surface border border-outline rounded-md overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGIZXYR2BH1yw82UO26qydng_F5TfVYOtBQPtZl-YCaREbknV1rWORc964C7NhVO6ZJif81iZ1AOTlrJivJbkbQRRgF-I25XBVaCfQyZr0ph2nKtpglp-SqCxvXXDdgOuvuM-hAc5Z-__oL5MGMrC3-wdFa7ll-N9dgjQLioQ3bBX3Uv842rn3U7-su0jS6zjEdpkoZVbNcT1dBeP4OT7ebG9fMgQS7X6l1sM_Yszro5Hh6tUxJEC3xNE" alt="Handcrafted bamboo baskets and local produce" class="w-full h-48 object-cover border-b border-outline" data-stitch-original-src="3a4a98e855a09a24===../../images/challenge_market.jpg">
+              <div class="flex flex-col flex-1 p-6">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-sm bg-gov-green-container text-on-gov-green-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                  <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Local Business</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-primary mb-2" data-design-text-token="headline-sm">Local Product Market Access</h2>
+                <p class="font-body text-body-md text-on-surface-variant flex-1 mb-4" data-design-text-token="body-md">
+                  Find ways to help local products such as handicrafts, food items and farm produce reach bigger markets.
+                </p>
+                <div class="flex items-center gap-1.5 text-on-surface-variant mb-4 font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span>Tamluk &amp; Sabang Cluster</span>
+                </div>
+                <a href="../challenge-detail/ChallengeDetail.html" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                  <span>View Challenge</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-on-primary mt-auto">
+      <div class="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl py-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-lg">
+          <div class="lg:col-span-4 flex flex-col gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[24px] text-saffron" aria-hidden="true">eco</span>
+              <div>
+                <p class="font-headline text-headline-sm text-on-primary" data-design-text-token="headline-sm">Purba Medinipur District</p>
+                <p class="font-title text-title-md text-primary-container" data-design-text-token="title-md">Needs-to-Action Network</p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-3 flex flex-col gap-sm">
+            <h3 class="font-title text-title-md text-on-primary border-b border-secondary pb-2" data-design-text-token="title-md">Contact</h3>
+            <ul class="flex flex-col gap-sm font-body text-body-md text-primary-container">
+              <li data-design-text-token="body-md">District Administration Contact (Placeholder)</li>
+              <li data-design-text-token="body-md">official-email@purbamedinipur-placeholder.gov.in</li>
+              <li data-design-text-token="body-md">Tamluk, Purba Medinipur, West Bengal (Placeholder)</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-3 flex flex-col gap-sm">
+            <h3 class="font-title text-title-md text-on-primary border-b border-secondary pb-2" data-design-text-token="title-md">Useful Links</h3>
+            <ul class="flex flex-col gap-xs font-body text-body-md text-primary-container">
+              <li><a href="../about/About.html" class="hover:underline" data-design-text-token="body-md">About the Initiative</a></li>
+              <li><a href="../home/Home.html#choose-role" class="hover:underline" data-design-text-token="body-md">Beneficiary Services</a></li>
+              <li><a href="../student-challenges/StudentChallengeMarketplace.html" class="hover:underline" data-design-text-token="body-md">Student Challenge Marketplace</a></li>
+              <li><a href="../home/Home.html#school-village" class="hover:underline" data-design-text-token="body-md">School–Village Programme</a></li>
+              <li><a href="../knowledge-opportunities/KnowledgeOpportunities.html" class="hover:underline" data-design-text-token="body-md">Knowledge &amp; Opportunities</a></li>
+              <li><a href="../community-problems/CommunityProblems.html" class="hover:underline" data-design-text-token="body-md">Report a Problem</a></li>
+            </ul>
+          </div>
+          <div class="lg:col-span-2 flex flex-col gap-sm">
+            <h3 class="font-title text-title-md text-on-primary border-b border-secondary pb-2" data-design-text-token="title-md">Website Policies</h3>
+            <ul class="flex flex-col gap-xs font-body text-body-md text-primary-container">
+              <li><a href="../about/About.html#privacy" class="hover:underline" data-design-text-token="body-md">Privacy Policy</a></li>
+              <li><a href="../about/About.html#accessibility" class="hover:underline" data-design-text-token="body-md">Accessibility</a></li>
+              <li><a href="../about/About.html#terms" class="hover:underline" data-design-text-token="body-md">Terms of Use</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="bg-primary border-t border-secondary">
+        <div class="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl py-md text-primary-container/80">
+          <p class="font-label text-label-sm" data-design-text-token="label-sm">© Purba Medinipur District Needs-to-Action Network, Government of West Bengal. Official District Website Identity Placeholder.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let activeCat = 'All';
+    function setCategory(cat) { activeCat = cat; filterChallenges(); }
+    function filterChallenges() {
+      const q = document.getElementById('challenge-search').value.toLowerCase();
+      document.querySelectorAll('#challenge-grid article').forEach(card => {
+        const cat = card.getAttribute('data-category');
+        const text = card.innerText.toLowerCase();
+        const show = (activeCat === 'All' || cat === activeCat) && text.includes(q);
+        card.classList.toggle('hidden', !show);
+      });
+    }
+  </script>
+
+
+</body></html>

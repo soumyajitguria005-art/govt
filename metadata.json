@@ -1,0 +1,6 @@
+{
+  "name": "Purba Medinipur District Needs-to-Action Network",
+  "description": "A district-level citizen support, community problem reporting, and student innovation portal for Purba Medinipur, Government of West Bengal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
