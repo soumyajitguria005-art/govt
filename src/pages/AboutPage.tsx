@@ -1,4 +1,6 @@
+import { RevealSection } from '../components/RevealSection';
 import { BENEFICIARY_ROLES, Language, NavigationParams, translations } from '../data/portalData';
+import { localizeDigits } from '../i18n';
 
 interface AboutPageProps {
   language: Language;
@@ -22,75 +24,109 @@ export function AboutPage({ language, onNavigate }: AboutPageProps) {
       </section>
 
       <section className="py-xl">
-        <div className="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl grid grid-cols-1 lg:grid-cols-12 gap-xl">
+        <RevealSection
+          immediate
+          className="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl grid grid-cols-1 lg:grid-cols-12 gap-xl"
+        >
           <div className="lg:col-span-8 flex flex-col gap-lg">
             <div className="bg-surface border border-outline rounded-md p-6">
               <h2 className="font-headline text-headline-lg text-primary mb-2">
-                Project Overview &amp; Purpose
+                {t.about_overview_heading}
               </h2>
               <p className="font-body text-body-md text-on-surface-variant mb-3">
-                The Needs-to-Action Network connects residents of Purba Medinipur directly with relevant learning resources, government schemes, livelihood guidance, market linkages, and practical problem-solving. Rather than operating as fragmented portals, it unifies citizen needs, verified community problems, and student-led innovation on one district platform.
+                {t.about_overview_p1}
               </p>
               <p className="font-body text-body-md text-on-surface-variant">
-                <strong>Why the initiative is needed:</strong> Rural and semi-urban communities often face barriers in discovering the right scheme or guidance at the right time, while local students rarely get opportunities to apply their learning to real district challenges.
+                <strong className="text-on-surface">{t.about_overview_why_label}</strong>{' '}
+                {t.about_overview_p2}
               </p>
             </div>
 
             <div className="bg-surface border border-outline rounded-md p-6">
               <h2 className="font-headline text-headline-lg text-primary mb-2">
-                How the Needs-to-Action Approach Works
+                {t.about_approach_heading}
               </h2>
               <p className="font-body text-body-md text-on-surface-variant">
-                Citizens submit needs or local problems via text, voice, or community visits. Immediate support is matched through Knowledge &amp; Opportunities, while recurring community problems are verified and published to the Student Challenge Marketplace for supervised student teams to develop and field-test practical solutions.
+                {t.about_approach_body}
               </p>
             </div>
 
             <div className="bg-surface border border-outline rounded-md p-6">
               <h2 className="font-headline text-headline-lg text-primary mb-2">
-                School–Village Adoption Model
+                {t.about_school_heading}
               </h2>
               <p className="font-body text-body-md text-on-surface-variant">
-                Multiple participating rural high schools across Purba Medinipur coordinate with 4–5 nearby villages each. Through community discovery visits, workshops, and supervised projects, schools serve as local hubs connecting village needs with student innovation and mentor support.
+                {t.about_school_body}
               </p>
             </div>
 
-            <div
-              id="accessibility"
-              className="bg-surface-low border border-outline rounded-md p-6 scroll-mt-6"
-            >
-              <h2 className="font-headline text-headline-sm text-primary mb-2">
-                Accessibility &amp; Website Policies
+            <div className="bg-surface-low border border-outline rounded-md p-6 flex flex-col gap-md">
+              <h2 className="font-headline text-headline-lg text-primary">
+                {t.about_policies_heading}
               </h2>
-              <p id="privacy" className="font-body text-body-md text-on-surface-variant mb-2 scroll-mt-6">
-                This portal is designed for screen-reader compatibility, keyboard navigation, adjustable text sizing, and bilingual (English &amp; Bengali) access. Personal reporter details are kept confidential.
-              </p>
-              <p id="terms" className="font-body text-body-md text-on-surface-variant scroll-mt-6">
-                Official district policy documents and terms of use placeholders will be linked upon formal departmental notification.
-              </p>
+
+              <div id="accessibility" className="scroll-mt-6 pt-1 border-t border-outline/70">
+                <h3 className="font-headline text-headline-sm text-primary mb-1.5">
+                  {t.about_accessibility_heading}
+                </h3>
+                <p className="font-body text-body-md text-on-surface-variant">
+                  {t.about_accessibility_body}
+                </p>
+              </div>
+
+              <div id="privacy" className="scroll-mt-6 pt-3 border-t border-outline/70">
+                <h3 className="font-headline text-headline-sm text-primary mb-1.5">
+                  {t.about_privacy_heading}
+                </h3>
+                <p className="font-body text-body-md text-on-surface-variant">
+                  {t.about_privacy_body}
+                </p>
+              </div>
+
+              <div id="terms" className="scroll-mt-6 pt-3 border-t border-outline/70">
+                <h3 className="font-headline text-headline-sm text-primary mb-1.5">
+                  {t.about_terms_heading}
+                </h3>
+                <p className="font-body text-body-md text-on-surface-variant">
+                  {t.about_terms_body}
+                </p>
+              </div>
             </div>
           </div>
 
           <div className="lg:col-span-4 flex flex-col gap-md">
             <div className="bg-surface-blue border border-outline rounded-md p-6">
-              <h3 className="font-headline text-headline-sm text-primary mb-3">
-                Seven Beneficiary Groups
+              <h3 className="font-headline text-headline-sm text-primary mb-2">
+                {t.about_sidebar_heading}
               </h3>
+              <p className="font-body text-body-md text-on-surface-variant mb-4">
+                {t.about_sidebar_note}
+              </p>
               <ul className="flex flex-col gap-2 font-body text-body-md text-on-surface">
                 {BENEFICIARY_ROLES.map((role, index) => (
                   <li key={role.id}>
                     <button
                       type="button"
                       onClick={() => onNavigate(role.target)}
-                      className="text-left hover:text-secondary hover:underline transition-colors"
+                      className="portal-btn w-full text-left flex items-center gap-2 px-3 py-2 rounded bg-surface border border-outline hover:border-secondary hover:text-primary hover:bg-primary-container/30 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                     >
-                      {index + 1}. {language === 'bn' ? role.titleBn : role.title}
+                      <span className="font-label text-label-md text-secondary tabular-nums shrink-0">
+                        {localizeDigits(index + 1, language)}.
+                      </span>
+                      <span className="flex-1">{role.title[language]}</span>
+                      <span
+                        className="material-symbols-outlined text-[16px] text-secondary shrink-0"
+                        aria-hidden="true"
+                      >
+                        arrow_forward
+                      </span>
                     </button>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-        </div>
+        </RevealSection>
       </section>
     </>
   );

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface PortalImageProps {
   src: string;
@@ -16,6 +16,10 @@ export function PortalImage({
   fallbackLabel,
 }: PortalImageProps) {
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [src]);
 
   if (hasError) {
     return (

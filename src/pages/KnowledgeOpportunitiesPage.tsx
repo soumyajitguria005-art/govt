@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { RevealSection } from '../components/RevealSection';
 import {
   CATEGORY_LABELS,
   KNOWLEDGE_RESOURCES,
@@ -6,6 +7,7 @@ import {
   Language,
   translations,
 } from '../data/portalData';
+import { localizeDigits } from '../i18n';
 
 interface KnowledgeOpportunitiesPageProps {
   language: Language;
@@ -27,17 +29,27 @@ export function KnowledgeOpportunitiesPage({
     const q = searchQuery.trim().toLowerCase();
     const matchesSearch =
       !q ||
-      res.title.toLowerCase().includes(q) ||
-      res.description.toLowerCase().includes(q) ||
-      res.badgeText.toLowerCase().includes(q) ||
+      res.title.en.toLowerCase().includes(q) ||
+      res.title.bn.toLowerCase().includes(q) ||
+      res.description.en.toLowerCase().includes(q) ||
+      res.description.bn.toLowerCase().includes(q) ||
+      res.badgeText.en.toLowerCase().includes(q) ||
+      res.badgeText.bn.toLowerCase().includes(q) ||
       res.highlights.some(
         (h) =>
-          h.heading.toLowerCase().includes(q) ||
-          h.detail.toLowerCase().includes(q) ||
-          h.office.toLowerCase().includes(q)
+          h.heading.en.toLowerCase().includes(q) ||
+          h.heading.bn.toLowerCase().includes(q) ||
+          h.detail.en.toLowerCase().includes(q) ||
+          h.detail.bn.toLowerCase().includes(q) ||
+          h.office.en.toLowerCase().includes(q) ||
+          h.office.bn.toLowerCase().includes(q)
       );
     return matchesRole && matchesSearch;
   });
+
+  const activeCategoryLabel = selectedCategory
+    ? CATEGORY_LABELS[selectedCategory]?.[language] || selectedCategory
+    : '';
 
   return (
     <>
@@ -61,21 +73,22 @@ export function KnowledgeOpportunitiesPage({
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search schemes, training, farming, fisheries, or jobs..."
+                aria-label={t.knowledge_search_aria}
+                placeholder={t.knowledge_search_placeholder}
                 className="w-full rounded border border-outline bg-surface pl-10 pr-4 py-3 text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
               />
             </div>
             {selectedCategory && (
-              <div className="inline-flex items-center gap-2 px-3 py-2 rounded bg-surface border border-secondary text-primary">
+              <div className="inline-flex flex-wrap items-center gap-2 px-3 py-2 rounded bg-surface border border-secondary text-primary">
                 <span className="font-label text-label-sm">
-                  Showing resources for: <strong>{CATEGORY_LABELS[selectedCategory] || selectedCategory}</strong>
+                  {t.knowledge_showing_for} <strong>{activeCategoryLabel}</strong>
                 </span>
                 <button
                   type="button"
                   onClick={onClearCategory}
-                  className="text-secondary hover:text-primary font-label text-label-sm underline ml-1"
+                  className="text-secondary hover:text-primary font-label text-label-sm underline ml-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm"
                 >
-                  Show all
+                  {t.knowledge_show_all}
                 </button>
               </div>
             )}
@@ -84,11 +97,19 @@ export function KnowledgeOpportunitiesPage({
       </section>
 
       <section className="py-xl">
-        <div className="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl">
+        <RevealSection
+          immediate
+          className="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl"
+        >
+          <p className="font-label text-label-sm text-on-surface-variant mb-lg tabular-nums">
+            {t.knowledge_results_showing} {localizeDigits(filteredResources.length, language)}{' '}
+            {t.knowledge_results_categories}
+          </p>
+
           {filteredResources.length === 0 ? (
             <div className="bg-surface-low border border-outline rounded-md p-8 text-center">
               <p className="font-body text-body-md text-on-surface-variant mb-4">
-                No matching knowledge resources or opportunities found.
+                {t.knowledge_empty}
               </p>
               <button
                 type="button"
@@ -96,9 +117,9 @@ export function KnowledgeOpportunitiesPage({
                   setSearchQuery('');
                   onClearCategory();
                 }}
-                className="px-4 py-2 rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md transition-colors"
+                className="portal-btn px-4 py-2 rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
               >
-                View All Resources
+                {t.knowledge_view_all_btn}
               </button>
             </div>
           ) : (
@@ -108,27 +129,29 @@ export function KnowledgeOpportunitiesPage({
                 return (
                   <article
                     key={resource.id}
-                    className={`flex flex-col h-full bg-surface border rounded-md p-6 transition-colors duration-state-change ${
-                      isExpanded ? 'border-secondary bg-surface-blue/30' : 'border-outline'
+                    className={`portal-card-interactive flex flex-col h-full bg-surface border rounded-md p-6 ${
+                      isExpanded
+                        ? 'border-secondary bg-surface-blue/30'
+                        : 'border-outline hover:border-secondary/60'
                     }`}
                   >
                     <div className="flex items-center gap-sm mb-3">
                       <span
-                        className={`material-symbols-outlined text-[24px] ${resource.iconColor}`}
+                        className={`material-symbols-outlined text-[24px] shrink-0 ${resource.iconColor}`}
                         aria-hidden="true"
                       >
                         {resource.icon}
                       </span>
                       <h2 className="font-headline text-headline-sm text-primary">
-                        {resource.title}
+                        {resource.title[language]}
                       </h2>
                     </div>
                     <p className="font-body text-body-md text-on-surface-variant flex-1 mb-4">
-                      {resource.description}
+                      {resource.description[language]}
                     </p>
-                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-outline/60">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline/60">
                       <span className="font-label text-label-md text-secondary">
-                        {resource.badgeText}
+                        {resource.badgeText[language]}
                       </span>
                       <button
                         type="button"
@@ -138,9 +161,11 @@ export function KnowledgeOpportunitiesPage({
                           )
                         }
                         aria-expanded={isExpanded}
-                        className="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:text-secondary hover:underline"
+                        className="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:text-secondary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm"
                       >
-                        <span>{isExpanded ? 'Hide Details' : 'View Guides'}</span>
+                        <span>
+                          {isExpanded ? t.knowledge_hide_details : t.knowledge_view_guides}
+                        </span>
                         <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                           {isExpanded ? 'expand_less' : 'arrow_forward'}
                         </span>
@@ -148,20 +173,20 @@ export function KnowledgeOpportunitiesPage({
                     </div>
 
                     {isExpanded && (
-                      <div className="mt-4 pt-4 border-t border-outline flex flex-col gap-3">
+                      <div className="portal-expand-fade mt-4 pt-4 border-t border-outline flex flex-col gap-3">
                         {resource.highlights.map((item) => (
                           <div
-                            key={item.heading}
+                            key={item.heading.en}
                             className="p-3 rounded bg-surface border border-outline"
                           >
                             <p className="font-title text-title-md text-primary mb-1">
-                              {item.heading}
+                              {item.heading[language]}
                             </p>
                             <p className="font-body text-body-md text-on-surface-variant mb-1.5">
-                              {item.detail}
+                              {item.detail[language]}
                             </p>
                             <p className="font-label text-label-sm text-gov-green">
-                              Facilitating Office: {item.office}
+                              {t.knowledge_office_label} {item.office[language]}
                             </p>
                           </div>
                         ))}
@@ -172,7 +197,7 @@ export function KnowledgeOpportunitiesPage({
               })}
             </div>
           )}
-        </div>
+        </RevealSection>
       </section>
     </>
   );

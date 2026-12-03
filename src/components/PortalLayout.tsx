@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useRef, useState } from 'react';
+import { KeyboardEvent, ReactNode, useEffect, useRef, useState } from 'react';
 import {
   BENEFICIARY_ROLES,
   FontScale,
@@ -30,6 +30,8 @@ export function PortalLayout({
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLLIElement | null>(null);
+  const dropdownTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const dropdownItemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const t = translations[language];
 
   useEffect(() => {
@@ -38,9 +40,12 @@ export function PortalLayout({
         setDropdownOpen(false);
       }
     };
-    const handleEscape = (event: KeyboardEvent) => {
+    const handleEscape = (event: globalThis.KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setDropdownOpen(false);
+        if (dropdownOpen) {
+          setDropdownOpen(false);
+          dropdownTriggerRef.current?.focus();
+        }
         setMobileMenuOpen(false);
       }
     };
@@ -50,12 +55,53 @@ export function PortalLayout({
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleEscape);
     };
-  }, []);
+  }, [dropdownOpen]);
 
   const handleNavClick = (params: NavigationParams) => {
     setDropdownOpen(false);
     setMobileMenuOpen(false);
     onNavigate(params);
+  };
+
+  const handleDropdownTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        setDropdownOpen(true);
+        window.requestAnimationFrame(() => {
+          dropdownItemRefs.current[0]?.focus();
+        });
+      }
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setDropdownOpen(true);
+      window.requestAnimationFrame(() => {
+        dropdownItemRefs.current[BENEFICIARY_ROLES.length - 1]?.focus();
+      });
+    }
+  };
+
+  const handleDropdownItemKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      const next = (index + 1) % BENEFICIARY_ROLES.length;
+      dropdownItemRefs.current[next]?.focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      const prev = (index - 1 + BENEFICIARY_ROLES.length) % BENEFICIARY_ROLES.length;
+      dropdownItemRefs.current[prev]?.focus();
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      dropdownItemRefs.current[0]?.focus();
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      dropdownItemRefs.current[BENEFICIARY_ROLES.length - 1]?.focus();
+    } else if (event.key === 'Tab') {
+      setDropdownOpen(false);
+    }
   };
 
   const isActive = (route: PageRoute) => {
@@ -66,14 +112,14 @@ export function PortalLayout({
   };
 
   const navLinkClass = (active: boolean) =>
-    `inline-flex items-center gap-1.5 px-2 py-3.5 font-label text-label-md whitespace-nowrap border-b-4 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron ${
+    `inline-flex items-center gap-1.5 px-2.5 py-3.5 font-label text-label-md whitespace-nowrap border-b-4 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-saffron ${
       active
-        ? 'border-saffron bg-secondary/40 text-on-primary'
-        : 'border-transparent hover:bg-secondary text-on-primary'
+        ? 'border-saffron bg-secondary/45 text-on-primary'
+        : 'border-transparent hover:bg-secondary/80 text-on-primary'
     }`;
 
   const mobileLinkClass = (active: boolean) =>
-    `block w-full text-left px-md py-2.5 rounded font-label text-label-lg transition-colors duration-state-change ${
+    `block w-full text-left px-md py-2.5 rounded font-label text-label-lg transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron ${
       active
         ? 'bg-secondary text-on-primary border-l-4 border-saffron'
         : 'hover:bg-secondary text-on-primary'
@@ -84,10 +130,10 @@ export function PortalLayout({
       {/* Top Government Utility Bar */}
       <div className="bg-surface-low border-b border-outline">
         <div className="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl py-2 flex flex-wrap items-center justify-between gap-sm">
-          <div className="flex flex-wrap items-center gap-md text-on-surface-variant">
+          <div className="flex flex-wrap items-center gap-x-md gap-y-1 text-on-surface-variant">
             <a
               href="#main-content"
-              className="font-label text-label-sm hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              className="font-label text-label-sm hover:text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm"
             >
               {t.skip_main}
             </a>
@@ -97,7 +143,7 @@ export function PortalLayout({
             <button
               type="button"
               onClick={() => handleNavClick({ route: 'about', section: 'accessibility' })}
-              className="font-label text-label-sm hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              className="font-label text-label-sm hover:text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm"
             >
               {t.screen_reader}
             </button>
@@ -107,7 +153,7 @@ export function PortalLayout({
             <button
               type="button"
               onClick={() => handleNavClick({ route: 'about', section: 'accessibility' })}
-              className="font-label text-label-sm hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              className="font-label text-label-sm hover:text-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm"
             >
               {t.accessibility_stmt}
             </button>
@@ -117,59 +163,60 @@ export function PortalLayout({
             <div
               className="flex items-center border border-outline rounded-sm bg-surface overflow-hidden"
               role="group"
-              aria-label="Text size controls"
+              aria-label={t.text_size_controls}
             >
               <button
                 type="button"
                 onClick={() => onFontScaleChange('sm')}
-                aria-label="Decrease text size"
+                aria-label={t.text_size_decrease}
                 aria-pressed={fontScale === 'sm'}
-                className={`px-2 py-0.5 font-label text-label-sm border-r border-outline transition-colors duration-state-change ${
+                className={`portal-btn px-2 py-0.5 font-label text-label-sm border-r border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary ${
                   fontScale === 'sm'
                     ? 'bg-primary text-on-primary'
                     : 'text-on-surface hover:bg-surface-blue'
                 }`}
               >
-                A-
+                {t.text_size_sm_label}
               </button>
               <button
                 type="button"
                 onClick={() => onFontScaleChange('md')}
-                aria-label="Default text size"
+                aria-label={t.text_size_default}
                 aria-pressed={fontScale === 'md'}
-                className={`px-2 py-0.5 font-label text-label-sm border-r border-outline transition-colors duration-state-change ${
+                className={`portal-btn px-2 py-0.5 font-label text-label-sm border-r border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary ${
                   fontScale === 'md'
                     ? 'bg-primary text-on-primary'
                     : 'text-on-surface hover:bg-surface-blue'
                 }`}
               >
-                A
+                {t.text_size_md_label}
               </button>
               <button
                 type="button"
                 onClick={() => onFontScaleChange('lg')}
-                aria-label="Increase text size"
+                aria-label={t.text_size_increase}
                 aria-pressed={fontScale === 'lg'}
-                className={`px-2 py-0.5 font-label text-label-sm transition-colors duration-state-change ${
+                className={`portal-btn px-2 py-0.5 font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary ${
                   fontScale === 'lg'
                     ? 'bg-primary text-on-primary'
                     : 'text-on-surface hover:bg-surface-blue'
                 }`}
               >
-                A+
+                {t.text_size_lg_label}
               </button>
             </div>
 
             <div
               className="flex items-center border border-outline rounded-sm bg-surface overflow-hidden"
               role="group"
-              aria-label="Language selector"
+              aria-label={t.language_selector}
             >
               <button
                 type="button"
                 onClick={() => onLanguageChange('en')}
                 aria-pressed={language === 'en'}
-                className={`px-2.5 py-0.5 font-label text-label-sm transition-colors duration-state-change ${
+                lang="en"
+                className={`portal-btn px-2.5 py-0.5 font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary ${
                   language === 'en'
                     ? 'bg-primary text-on-primary'
                     : 'text-on-surface hover:bg-surface-blue'
@@ -181,7 +228,8 @@ export function PortalLayout({
                 type="button"
                 onClick={() => onLanguageChange('bn')}
                 aria-pressed={language === 'bn'}
-                className={`px-2.5 py-0.5 font-label text-label-sm transition-colors duration-state-change ${
+                lang="bn"
+                className={`portal-btn px-2.5 py-0.5 font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary ${
                   language === 'bn'
                     ? 'bg-primary text-on-primary'
                     : 'text-on-surface hover:bg-surface-blue'
@@ -200,18 +248,18 @@ export function PortalLayout({
           <button
             type="button"
             onClick={() => handleNavClick({ route: 'home' })}
-            className="flex items-center gap-md text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm"
+            className="flex items-center gap-md text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm min-w-0"
           >
             <div
               className="w-14 h-14 rounded-full border-2 border-primary bg-surface-blue flex flex-col items-center justify-center shrink-0 text-primary"
-              title="Official Government of West Bengal Emblem Placeholder"
+              title={t.emblem_title}
             >
               <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
                 account_balance
               </span>
-              <span className="font-label text-label-sm leading-none">WB</span>
+              <span className="font-label text-label-sm leading-none">{t.emblem_short}</span>
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col min-w-0">
               <span className="font-label text-label-md text-on-surface-variant">{t.gov_wb}</span>
               <span className="font-headline text-headline-lg text-primary leading-tight">
                 {t.district_title}
@@ -223,7 +271,7 @@ export function PortalLayout({
             </div>
           </button>
 
-          <div className="flex items-center gap-md">
+          <div className="flex items-center gap-md shrink-0">
             <div className="hidden md:flex items-center gap-sm px-3 py-1.5 rounded bg-gov-green-container border border-gov-green/20 text-on-gov-green-container">
               <span className="material-symbols-outlined text-[20px] text-gov-green" aria-hidden="true">
                 eco
@@ -233,10 +281,10 @@ export function PortalLayout({
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline bg-surface text-primary hover:bg-surface-blue"
+              className="portal-btn lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-outline bg-surface text-primary hover:bg-surface-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
-              aria-label="Toggle navigation menu"
+              aria-label={t.toggle_nav_menu}
             >
               <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
                 {mobileMenuOpen ? 'close' : 'menu'}
@@ -247,9 +295,9 @@ export function PortalLayout({
       </header>
 
       {/* Main Navigation Bar */}
-      <nav className="bg-primary text-on-primary relative z-30" aria-label="Main navigation">
+      <nav className="bg-primary text-on-primary relative z-30" aria-label={t.main_navigation}>
         <div className="max-w-[1440px] mx-auto px-md md:px-lg xl:px-2xl">
-          <ul className="hidden lg:flex items-center justify-between gap-xs">
+          <ul className="hidden lg:flex flex-wrap xl:flex-nowrap items-center justify-between gap-x-xs">
             <li>
               <button
                 type="button"
@@ -275,11 +323,14 @@ export function PortalLayout({
             </li>
             <li className="relative" ref={dropdownRef}>
               <button
+                ref={dropdownTriggerRef}
                 type="button"
                 onClick={() => setDropdownOpen((prev) => !prev)}
+                onKeyDown={handleDropdownTriggerKeyDown}
+                aria-haspopup="menu"
                 aria-expanded={dropdownOpen}
                 aria-controls="beneficiary-dropdown"
-                className={navLinkClass(false)}
+                className={navLinkClass(dropdownOpen)}
               >
                 <span>{t.nav_beneficiary}</span>
                 <span
@@ -291,31 +342,39 @@ export function PortalLayout({
                   expand_more
                 </span>
               </button>
-              {dropdownOpen && (
-                <div
-                  id="beneficiary-dropdown"
-                  className="absolute left-0 top-full w-72 bg-surface text-on-surface border border-outline rounded-b-md py-xs z-40 shadow-sm"
-                >
-                  {BENEFICIARY_ROLES.map((role, index) => (
-                    <button
-                      key={role.id}
-                      type="button"
-                      onClick={() => handleNavClick(role.target)}
-                      className={`w-full text-left flex items-center gap-sm px-md py-2.5 text-body-md hover:bg-surface-blue hover:text-primary ${
-                        index < BENEFICIARY_ROLES.length - 1 ? 'border-b border-outline' : ''
-                      }`}
+              <div
+                id="beneficiary-dropdown"
+                role="menu"
+                aria-label={t.nav_beneficiary}
+                className={`portal-dropdown absolute left-0 top-full w-72 bg-surface text-on-surface border border-outline rounded-b-md py-xs z-40 shadow-md ${
+                  dropdownOpen ? 'portal-dropdown-open' : 'portal-dropdown-closed'
+                }`}
+              >
+                {BENEFICIARY_ROLES.map((role, index) => (
+                  <button
+                    key={role.id}
+                    ref={(el) => {
+                      dropdownItemRefs.current[index] = el;
+                    }}
+                    type="button"
+                    role="menuitem"
+                    tabIndex={dropdownOpen ? 0 : -1}
+                    onClick={() => handleNavClick(role.target)}
+                    onKeyDown={(e) => handleDropdownItemKeyDown(e, index)}
+                    className={`w-full text-left flex items-center gap-sm px-md py-2.5 text-body-md transition-colors duration-state-change hover:bg-surface-blue hover:text-primary focus-visible:bg-surface-blue focus-visible:text-primary focus-visible:outline-none ${
+                      index < BENEFICIARY_ROLES.length - 1 ? 'border-b border-outline' : ''
+                    }`}
+                  >
+                    <span
+                      className={`material-symbols-outlined text-[18px] shrink-0 ${role.iconColor}`}
+                      aria-hidden="true"
                     >
-                      <span
-                        className={`material-symbols-outlined text-[18px] ${role.iconColor}`}
-                        aria-hidden="true"
-                      >
-                        {role.icon}
-                      </span>
-                      <span>{language === 'bn' ? role.titleBn : role.title}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
+                      {role.icon}
+                    </span>
+                    <span className="leading-snug">{role.title[language]}</span>
+                  </button>
+                ))}
+              </div>
             </li>
             <li>
               <button
@@ -370,7 +429,10 @@ export function PortalLayout({
 
           {/* Mobile Menu */}
           {mobileMenuOpen && (
-            <div id="mobile-menu" className="lg:hidden py-sm border-t border-secondary">
+            <div
+              id="mobile-menu"
+              className="portal-expand-fade lg:hidden py-sm border-t border-secondary"
+            >
               <ul className="flex flex-col gap-xs">
                 <li>
                   <button
@@ -396,7 +458,7 @@ export function PortalLayout({
                     onClick={() => handleNavClick({ route: 'home', section: 'choose-role' })}
                     className={mobileLinkClass(false)}
                   >
-                    {t.nav_beneficiary} (7 Roles)
+                    {t.nav_beneficiary} {t.nav_beneficiary_mobile_suffix}
                   </button>
                 </li>
                 <li>
@@ -458,146 +520,193 @@ export function PortalLayout({
       {/* Footer */}
       <footer className="bg-primary text-on-primary mt-auto">
         <div className="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl py-xl">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-lg">
-            {/* Column 1 */}
-            <div className="lg:col-span-4 flex flex-col gap-sm">
-              <div className="flex items-center gap-sm">
-                <span className="material-symbols-outlined text-[24px] text-saffron" aria-hidden="true">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.2fr_1.1fr_1.1fr_0.8fr] gap-8 lg:gap-10 items-start">
+            {/* Column 1: Platform Identity */}
+            <div className="flex flex-col gap-3 min-w-0">
+              <h3 className="flex items-center gap-2 font-title text-title-md text-on-primary border-b border-secondary pb-2.5">
+                <span
+                  className="material-symbols-outlined text-[20px] text-saffron shrink-0"
+                  aria-hidden="true"
+                >
                   eco
                 </span>
-                <div>
-                  <p className="font-headline text-headline-sm text-on-primary">{t.district_title}</p>
-                  <p className="font-title text-title-md text-primary-container">{t.network_title}</p>
-                </div>
-              </div>
-              <p className="font-body text-body-md text-primary-container/90 max-w-sm mt-xs">
-                An integrated district-level citizen support, community problem reporting, and student innovation platform under the Government of West Bengal.
+                <span>{t.district_title}</span>
+              </h3>
+              <p className="font-label text-label-md text-on-primary leading-snug">
+                {t.network_title}
+              </p>
+              <p className="font-body text-body-md text-primary-container/90 leading-relaxed">
+                {t.footer_desc}
               </p>
             </div>
 
-            {/* Column 2: Contact */}
-            <div className="lg:col-span-3 flex flex-col gap-sm">
-              <h3 className="font-title text-title-md text-on-primary border-b border-secondary pb-2">
-                Contact
+            {/* Column 2: District Contact */}
+            <div className="flex flex-col gap-3 min-w-0">
+              <h3 className="font-title text-title-md text-on-primary border-b border-secondary pb-2.5">
+                {t.footer_contact_heading}
               </h3>
-              <ul className="flex flex-col gap-sm font-body text-body-md text-primary-container">
-                <li className="flex items-start gap-2">
-                  <span className="material-symbols-outlined text-[18px] mt-0.5 shrink-0" aria-hidden="true">
+              <p className="font-label text-label-md text-on-primary leading-snug">
+                {t.footer_contact_office}
+              </p>
+              <ul className="flex flex-col gap-2.5 font-body text-body-md text-primary-container">
+                <li className="flex items-start gap-2.5">
+                  <span
+                    className="material-symbols-outlined text-[18px] text-saffron mt-0.5 shrink-0"
+                    aria-hidden="true"
+                  >
                     call
                   </span>
-                  <span>District Administration Contact (Placeholder)</span>
+                  <div className="min-w-0">
+                    <span className="text-primary-container/80 mr-1">
+                      {t.footer_contact_phone_label}
+                    </span>
+                    <a
+                      href="tel:03228262098"
+                      className="text-on-primary hover:underline tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron rounded-sm"
+                    >
+                      {t.footer_contact_phone}
+                    </a>
+                  </div>
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="material-symbols-outlined text-[18px] mt-0.5 shrink-0" aria-hidden="true">
+                <li className="flex items-start gap-2.5">
+                  <span
+                    className="material-symbols-outlined text-[18px] text-saffron mt-0.5 shrink-0"
+                    aria-hidden="true"
+                  >
                     mail
                   </span>
-                  <span className="break-all">official-email@purbamedinipur-placeholder.gov.in</span>
+                  <div className="min-w-0">
+                    <span className="text-primary-container/80 mr-1">
+                      {t.footer_contact_email_label}
+                    </span>
+                    <a
+                      href="mailto:dmpurb-wb@nic.in"
+                      className="text-on-primary hover:underline break-words focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron rounded-sm"
+                    >
+                      {t.footer_contact_email}
+                    </a>
+                  </div>
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="material-symbols-outlined text-[18px] mt-0.5 shrink-0" aria-hidden="true">
+                <li className="flex items-start gap-2.5">
+                  <span
+                    className="material-symbols-outlined text-[18px] text-saffron mt-0.5 shrink-0"
+                    aria-hidden="true"
+                  >
                     location_on
                   </span>
-                  <span>
-                    District Collectorate Office, Tamluk, Purba Medinipur, West Bengal (Placeholder)
-                  </span>
+                  <div className="min-w-0">
+                    <span className="text-primary-container/80 mr-1">
+                      {t.footer_contact_address_label}
+                    </span>
+                    <span>{t.footer_contact_address}</span>
+                  </div>
                 </li>
               </ul>
             </div>
 
             {/* Column 3: Useful Links */}
-            <div className="lg:col-span-3 flex flex-col gap-sm">
-              <h3 className="font-title text-title-md text-on-primary border-b border-secondary pb-2">
-                Useful Links
+            <div className="flex flex-col gap-3 min-w-0">
+              <h3 className="font-title text-title-md text-on-primary border-b border-secondary pb-2.5">
+                {t.footer_links_heading}
               </h3>
-              <ul className="flex flex-col gap-xs font-body text-body-md text-primary-container">
+              <ul className="flex flex-col gap-2 font-body text-body-md text-primary-container">
                 <li>
                   <button
                     type="button"
                     onClick={() => handleNavClick({ route: 'about' })}
-                    className="hover:underline text-left"
+                    className="hover:text-on-primary hover:underline text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron rounded-sm"
                   >
-                    About the Initiative
+                    {t.footer_link_about}
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
                     onClick={() => handleNavClick({ route: 'home', section: 'choose-role' })}
-                    className="hover:underline text-left"
+                    className="hover:text-on-primary hover:underline text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron rounded-sm"
                   >
-                    Beneficiary Services
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick({ route: 'student-challenges' })}
-                    className="hover:underline text-left"
-                  >
-                    Student Challenge Marketplace
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick({ route: 'home', section: 'school-village' })}
-                    className="hover:underline text-left"
-                  >
-                    School–Village Programme
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick({ route: 'knowledge-opportunities' })}
-                    className="hover:underline text-left"
-                  >
-                    Knowledge &amp; Opportunities
+                    {t.footer_link_beneficiary}
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
                     onClick={() => handleNavClick({ route: 'community-problems' })}
-                    className="hover:underline text-left"
+                    className="hover:text-on-primary hover:underline text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron rounded-sm"
                   >
-                    Report a Problem
+                    {t.footer_link_problems}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick({ route: 'student-challenges' })}
+                    className="hover:text-on-primary hover:underline text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron rounded-sm"
+                  >
+                    {t.footer_link_marketplace}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick({ route: 'home', section: 'school-village' })}
+                    className="hover:text-on-primary hover:underline text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron rounded-sm"
+                  >
+                    {t.footer_link_school}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick({ route: 'knowledge-opportunities' })}
+                    className="hover:text-on-primary hover:underline text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron rounded-sm"
+                  >
+                    {t.footer_link_knowledge}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick({ route: 'contact' })}
+                    className="hover:text-on-primary hover:underline text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron rounded-sm"
+                  >
+                    {t.footer_link_contact}
                   </button>
                 </li>
               </ul>
             </div>
 
             {/* Column 4: Website Policies */}
-            <div className="lg:col-span-2 flex flex-col gap-sm">
-              <h3 className="font-title text-title-md text-on-primary border-b border-secondary pb-2">
-                Website Policies
+            <div className="flex flex-col gap-3 min-w-0">
+              <h3 className="font-title text-title-md text-on-primary border-b border-secondary pb-2.5">
+                {t.footer_policies_heading}
               </h3>
-              <ul className="flex flex-col gap-xs font-body text-body-md text-primary-container">
+              <ul className="flex flex-col gap-2 font-body text-body-md text-primary-container">
                 <li>
                   <button
                     type="button"
                     onClick={() => handleNavClick({ route: 'about', section: 'privacy' })}
-                    className="hover:underline text-left"
+                    className="hover:text-on-primary hover:underline text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron rounded-sm"
                   >
-                    Privacy Policy
+                    {t.footer_policy_privacy}
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
                     onClick={() => handleNavClick({ route: 'about', section: 'accessibility' })}
-                    className="hover:underline text-left"
+                    className="hover:text-on-primary hover:underline text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron rounded-sm"
                   >
-                    Accessibility
+                    {t.footer_policy_accessibility}
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
                     onClick={() => handleNavClick({ route: 'about', section: 'terms' })}
-                    className="hover:underline text-left"
+                    className="hover:text-on-primary hover:underline text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron rounded-sm"
                   >
-                    Terms of Use
+                    {t.footer_policy_terms}
                   </button>
                 </li>
               </ul>
@@ -606,12 +715,12 @@ export function PortalLayout({
         </div>
 
         <div className="bg-primary border-t border-secondary">
-          <div className="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl py-md flex flex-col sm:flex-row items-center justify-between gap-sm text-primary-container/80">
+          <div className="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl py-md flex flex-col sm:flex-row items-center justify-between gap-sm text-primary-container/85">
             <p className="font-label text-label-sm text-center sm:text-left">
-              © Purba Medinipur District Needs-to-Action Network, Government of West Bengal. Official District Website Identity Placeholder.
+              {t.footer_copyright}
             </p>
-            <p className="font-label text-label-sm">
-              Designed for accessibility &amp; bilingual citizen access
+            <p className="font-label text-label-sm text-center sm:text-right">
+              {t.footer_bilingual_note}
             </p>
           </div>
         </div>

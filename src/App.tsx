@@ -13,7 +13,9 @@ import {
   Language,
   NavigationParams,
   PageRoute,
+  translations,
 } from './data/portalData';
+import { useReducedMotion } from './hooks/useReducedMotion';
 import { AboutPage } from './pages/AboutPage';
 import { ChallengeDetailPage, StudentProposal } from './pages/ChallengeDetailPage';
 import { CommunityProblemsPage } from './pages/CommunityProblemsPage';
@@ -27,16 +29,6 @@ const STORAGE_KEYS = {
   fontScale: 'purba_medinipur_font_scale',
   problems: 'purba_medinipur_problems',
   proposals: 'purba_medinipur_proposals',
-};
-
-const PAGE_TITLES: Record<PageRoute, string> = {
-  home: 'Home — Purba Medinipur District Needs-to-Action Network',
-  about: 'About the Initiative — Purba Medinipur District Portal',
-  'community-problems': 'Community Problems — Purba Medinipur District Needs-to-Action Network',
-  'student-challenges': 'Student Challenge Marketplace — Purba Medinipur District Portal',
-  'challenge-detail': 'Challenge Detail — Purba Medinipur District Portal',
-  'knowledge-opportunities': 'Knowledge & Opportunities — Purba Medinipur District Portal',
-  contact: 'Contact — Purba Medinipur District Needs-to-Action Network',
 };
 
 function parseHashRoute(): NavigationParams {
@@ -75,7 +67,22 @@ function buildHash(params: NavigationParams): string {
   return `#${params.route}${query ? `?${query}` : ''}`;
 }
 
+function hydrateSeedTranslations(stored: CommunityProblemReport[]): CommunityProblemReport[] {
+  const seedMap = new Map(INITIAL_PROBLEMS.map((item) => [item.id, item]));
+  return stored.map((item) => {
+    const seed = seedMap.get(item.id);
+    if (!seed) return item;
+    return {
+      ...item,
+      titleBn: item.titleBn || seed.titleBn,
+      descriptionBn: item.descriptionBn || seed.descriptionBn,
+      locationBn: item.locationBn || seed.locationBn,
+    };
+  });
+}
+
 export default function App() {
+  const reducedMotion = useReducedMotion();
   const [navState, setNavState] = useState<NavigationParams>(() => parseHashRoute());
 
   const [language, setLanguage] = useState<Language>(() => {
@@ -101,7 +108,9 @@ export default function App() {
       const saved = localStorage.getItem(STORAGE_KEYS.problems);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return hydrateSeedTranslations(parsed);
+        }
       }
     } catch {
       // ignore storage errors
@@ -162,12 +171,18 @@ export default function App() {
     INITIAL_CHALLENGES.find((c) => c.id === navState.challengeId) || INITIAL_CHALLENGES[0];
 
   useEffect(() => {
-    if (navState.route === 'challenge-detail') {
-      document.title = `Challenge Detail — ${activeChallenge.title}`;
-    } else {
-      document.title = PAGE_TITLES[navState.route];
-    }
-  }, [navState.route, activeChallenge.title]);
+    const t = translations[language];
+    const titleMap: Record<PageRoute, string> = {
+      home: t.page_title_home,
+      about: t.page_title_about,
+      'community-problems': t.page_title_problems,
+      'student-challenges': t.page_title_marketplace,
+      'challenge-detail': `${t.page_title_challenge_detail} — ${activeChallenge.title[language]}`,
+      'knowledge-opportunities': t.page_title_knowledge,
+      contact: t.page_title_contact,
+    };
+    document.title = titleMap[navState.route];
+  }, [navState.route, activeChallenge, language]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -183,13 +198,13 @@ export default function App() {
       window.requestAnimationFrame(() => {
         const el = document.getElementById(targetId);
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
         }
       });
     } else {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
-  }, [navState]);
+  }, [navState, reducedMotion]);
 
   const handleNavigate = useCallback((params: NavigationParams) => {
     const nextHash = buildHash(params);
@@ -219,6 +234,8 @@ export default function App() {
     setProposals((prev) => [newProposal, ...prev]);
   }, []);
 
+  const pageTransitionKey = `${navState.route}-${navState.challengeId || ''}`;
+
   return (
     <PortalLayout
       currentRoute={navState.route}
@@ -228,53 +245,56 @@ export default function App() {
       onFontScaleChange={setFontScale}
       onNavigate={handleNavigate}
     >
-      {navState.route === 'home' && (
-        <HomePage
-          language={language}
-          challenges={INITIAL_CHALLENGES}
-          onNavigate={handleNavigate}
-        />
-      )}
+      <div key={pageTransitionKey} className="portal-page-enter">
+        {navState.route === 'home' && (
+          <HomePage
+            language={language}
+            challenges={INITIAL_CHALLENGES}
+            onNavigate={handleNavigate}
+          />
+        )}
 
-      {navState.route === 'about' && (
-        <AboutPage language={language} onNavigate={handleNavigate} />
-      )}
+        {navState.route === 'about' && (
+          <AboutPage language={language} onNavigate={handleNavigate} />
+        )}
 
-      {navState.route === 'community-problems' && (
-        <CommunityProblemsPage
-          language={language}
-          problems={problems}
-          onAddProblem={handleAddProblem}
-          onNavigate={handleNavigate}
-        />
-      )}
+        {navState.route === 'community-problems' && (
+          <CommunityProblemsPage
+            language={language}
+            problems={problems}
+            onAddProblem={handleAddProblem}
+            onNavigate={handleNavigate}
+          />
+        )}
 
-      {navState.route === 'student-challenges' && (
-        <StudentChallengeMarketplacePage
-          language={language}
-          challenges={INITIAL_CHALLENGES}
-          onNavigate={handleNavigate}
-        />
-      )}
+        {navState.route === 'student-challenges' && (
+          <StudentChallengeMarketplacePage
+            language={language}
+            challenges={INITIAL_CHALLENGES}
+            onNavigate={handleNavigate}
+          />
+        )}
 
-      {navState.route === 'challenge-detail' && (
-        <ChallengeDetailPage
-          challenge={activeChallenge}
-          proposals={proposals}
-          onSubmitProposal={handleSubmitProposal}
-          onNavigate={handleNavigate}
-        />
-      )}
+        {navState.route === 'challenge-detail' && (
+          <ChallengeDetailPage
+            language={language}
+            challenge={activeChallenge}
+            proposals={proposals}
+            onSubmitProposal={handleSubmitProposal}
+            onNavigate={handleNavigate}
+          />
+        )}
 
-      {navState.route === 'knowledge-opportunities' && (
-        <KnowledgeOpportunitiesPage
-          language={language}
-          selectedCategory={navState.category}
-          onClearCategory={() => handleNavigate({ route: 'knowledge-opportunities' })}
-        />
-      )}
+        {navState.route === 'knowledge-opportunities' && (
+          <KnowledgeOpportunitiesPage
+            language={language}
+            selectedCategory={navState.category}
+            onClearCategory={() => handleNavigate({ route: 'knowledge-opportunities' })}
+          />
+        )}
 
-      {navState.route === 'contact' && <ContactPage language={language} />}
+        {navState.route === 'contact' && <ContactPage language={language} />}
+      </div>
     </PortalLayout>
   );
 }

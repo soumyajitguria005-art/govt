@@ -111,10 +111,14 @@
   --text-bengali-body--font-weight: 400;
 
   /* Transition Timing */
-  --transition-duration-state-change: 150ms;
-  --transition-duration-surface-enter: 200ms;
-  --transition-timing-function-state-change: ease-out;
-  --transition-timing-function-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --transition-duration-state-change: 180ms;
+  --transition-duration-surface-enter: 240ms;
+  --transition-timing-function-state-change: cubic-bezier(0.2, 0, 0, 1);
+  --transition-timing-function-surface-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 .material-symbols-outlined {
@@ -141,6 +145,141 @@ html.font-scale-lg {
   font-size: 18px;
 }
 
+/* Bengali Typography Enhancements */
 html.lang-bn body {
   font-family: "Noto Sans Bengali", "Noto Sans", sans-serif;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+html.lang-bn h1,
+html.lang-bn h2,
+html.lang-bn h3 {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+/* Carousel Slide Transition (700ms subtle fade + horizontal glide) */
+.carousel-slide {
+  transition: opacity 700ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    transform 700ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: opacity, transform;
+}
+
+/* Page Route Entrance Animation */
+@keyframes portalPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portal-page-enter {
+  animation: portalPageEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Viewport Section Reveal (380ms gentle fade + subtle upward rise) */
+.portal-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portal-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Interactive Card Micro-Elevation & Border Polish */
+.portal-card-interactive {
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.portal-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px -6px rgba(11, 58, 103, 0.12);
+}
+
+/* Interactive Button Polish */
+.portal-btn {
+  transition: background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    color 160ms ease-out,
+    box-shadow 160ms ease-out,
+    transform 120ms ease-out;
+}
+
+.portal-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Smooth Dropdown Menu Open/Close */
+.portal-dropdown {
+  transform-origin: top left;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portal-dropdown-closed {
+  opacity: 0;
+  transform: translateY(-6px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.portal-dropdown-open {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Smooth Expandable Content Reveal */
+@keyframes portalExpandFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portal-expand-fade {
+  animation: portalExpandFade 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .carousel-slide,
+  .portal-reveal,
+  .portal-card-interactive,
+  .portal-btn,
+  .portal-dropdown {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .portal-reveal {
+    opacity: 1 !important;
+  }
+
+  .portal-page-enter,
+  .portal-expand-fade {
+    animation: none !important;
+  }
 }
