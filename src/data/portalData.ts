@@ -1188,6 +1188,7 @@ export const KNOWLEDGE_RESOURCES: KnowledgeResourceCategory[] = [
 ];
 
 export const CATEGORY_LABELS: Record<string, LocalizedText> = {
+  students: { en: 'Students', bn: 'ছাত্র-ছাত্রী' },
   agriculture: { en: 'Farmers & Agricultural Workers', bn: 'কৃষক ও কৃষি শ্রমিক' },
   fisheries: { en: 'Fishermen & Fish Farmers', bn: 'মৎস্যজীবী ও মৎস্যচাষী' },
   jobs: { en: 'Job Seekers', bn: 'চাকরিপ্রার্থী' },

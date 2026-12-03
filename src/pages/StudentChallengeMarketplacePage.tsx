@@ -65,8 +65,8 @@ export function StudentChallengeMarketplacePage({
           <p className="font-body text-body-lg text-on-surface-variant max-w-prose mb-4">
             {t.marketplace_subtitle}
           </p>
-          <div className="p-4 rounded bg-surface border border-outline max-w-3xl">
-            <p className="font-body text-body-md text-on-surface">
+          <div className="p-4 rounded bg-surface border border-outline w-full">
+            <p className="font-body text-body-md text-on-surface leading-relaxed">
               <strong>{t.marketplace_disciplines_label}</strong> {t.marketplace_disciplines_body}
             </p>
           </div>

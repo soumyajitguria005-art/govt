@@ -312,6 +312,40 @@ export const en = {
   contact_field_message_placeholder: 'Write your message or support request...',
   contact_submit_btn: 'Submit Inquiry',
   contact_submitting_btn: 'Submitting...',
+
+  // Role Selection Modal & Personalised Dashboard
+  role_modal_eyebrow: 'Personalised Citizen Portal',
+  role_modal_heading: 'Welcome to Purba Medinipur Needs-to-Action Network',
+  role_modal_subtitle:
+    'Choose your role to access services, information and opportunities relevant to you.',
+  role_modal_selected_label: 'Selected Role:',
+  role_modal_none_selected: 'Select a role above to continue',
+  role_modal_change_note: 'You can change your selected role at any time.',
+  role_modal_continue: 'Continue',
+  role_modal_cancel: 'Cancel',
+  role_modal_close_aria: 'Close role selection',
+  role_modal_dialog_aria: 'Select your portal role',
+  role_welcome_prefix: 'Welcome,',
+  role_change_btn: 'Change Role',
+  role_current_label: 'Role:',
+  role_recommended_heading: 'Recommended Resources for Your Role',
+  role_recommended_subtitle:
+    'Verified guides, schemes, and district facilitation offices prioritised for your needs.',
+  role_recommended_view_all: 'Explore all resources',
+  role_challenges_heading: 'Relevant Verified Community Challenges',
+  role_challenges_subtitle:
+    'Verified district problems open for student innovation and community collaboration.',
+  role_student_proposals_count: 'Your saved team proposals:',
+  role_officer_stats_heading: 'Public Community Problem Registry Snapshot',
+  role_officer_stats_total: 'Total Public Reports',
+  role_officer_stats_verified: 'Verified Challenges',
+  role_officer_stats_review: 'Under Review',
+  role_officer_stats_submitted: 'Newly Submitted',
+  role_officer_auth_heading: 'Protected Records & Administrative Controls',
+  role_officer_auth_body:
+    'This role provides a public-facing coordination view only. Sensitive reports, personal contact records, verification approvals, and moderation actions require authorised departmental authentication and role-based permissions.',
+  role_officer_auth_badge: 'Authorised Login Required for Moderation',
+  role_shared_network_cta: 'Explore how community needs connect to student innovation',
 } as const;
 
 export type TranslationKey = keyof typeof en;

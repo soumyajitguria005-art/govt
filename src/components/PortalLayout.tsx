@@ -7,13 +7,16 @@ import {
   PageRoute,
   translations,
 } from '../data/portalData';
+import { UserRoleId, getRoleConfig } from '../data/roleConfig';
 
 interface PortalLayoutProps {
   currentRoute: PageRoute;
   language: Language;
   fontScale: FontScale;
+  selectedRole: UserRoleId | null;
   onLanguageChange: (lang: Language) => void;
   onFontScaleChange: (scale: FontScale) => void;
+  onOpenRoleModal: () => void;
   onNavigate: (params: NavigationParams) => void;
   children: ReactNode;
 }
@@ -22,8 +25,10 @@ export function PortalLayout({
   currentRoute,
   language,
   fontScale,
+  selectedRole,
   onLanguageChange,
   onFontScaleChange,
+  onOpenRoleModal,
   onNavigate,
   children,
 }: PortalLayoutProps) {
@@ -33,6 +38,7 @@ export function PortalLayout({
   const dropdownTriggerRef = useRef<HTMLButtonElement | null>(null);
   const dropdownItemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const t = translations[language];
+  const activeRole = getRoleConfig(selectedRole);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -244,14 +250,14 @@ export function PortalLayout({
 
       {/* Main Government Header */}
       <header className="bg-surface border-b border-outline">
-        <div className="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl py-md flex items-center justify-between gap-md">
+        <div className="max-w-[1440px] mx-auto px-md md:px-lg lg:px-2xl py-3.5 flex items-center justify-between gap-md">
           <button
             type="button"
             onClick={() => handleNavClick({ route: 'home' })}
-            className="flex items-center gap-md text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm min-w-0"
+            className="flex items-center gap-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm min-w-0"
           >
             <div
-              className="w-14 h-14 rounded-full border-2 border-primary bg-surface-blue flex flex-col items-center justify-center shrink-0 text-primary"
+              className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-primary bg-surface-blue flex flex-col items-center justify-center shrink-0 text-primary"
               title={t.emblem_title}
             >
               <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
@@ -259,20 +265,51 @@ export function PortalLayout({
               </span>
               <span className="font-label text-label-sm leading-none">{t.emblem_short}</span>
             </div>
-            <div className="flex flex-col min-w-0">
-              <span className="font-label text-label-md text-on-surface-variant">{t.gov_wb}</span>
-              <span className="font-headline text-headline-lg text-primary leading-tight">
-                {t.district_title}
-              </span>
-              <div className="flex items-center gap-sm mt-0.5">
-                <span className="w-1 h-4 bg-saffron inline-block shrink-0" aria-hidden="true" />
-                <span className="font-title text-title-md text-on-surface">{t.network_title}</span>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-y-0.5 sm:gap-x-4 min-w-0">
+              <div className="flex flex-col justify-center min-w-0">
+                <span className="font-headline text-headline-sm sm:text-[22px] lg:text-headline-lg text-primary leading-tight">
+                  {t.district_title}
+                </span>
+                <span className="font-label text-label-md text-on-surface-variant leading-snug">
+                  {t.gov_wb}
+                </span>
               </div>
+              <span
+                className="hidden sm:block w-0.5 h-9 bg-saffron shrink-0"
+                aria-hidden="true"
+              />
+              <span className="font-title text-title-md lg:text-[17px] text-on-surface leading-snug sm:whitespace-nowrap">
+                {t.network_title}
+              </span>
             </div>
           </button>
 
-          <div className="flex items-center gap-md shrink-0">
-            <div className="hidden md:flex items-center gap-sm px-3 py-1.5 rounded bg-gov-green-container border border-gov-green/20 text-on-gov-green-container">
+          <div className="flex items-center gap-sm md:gap-md shrink-0">
+            <button
+              type="button"
+              onClick={onOpenRoleModal}
+              className="portal-btn hidden sm:inline-flex items-center gap-2 px-3 py-1.5 min-h-[40px] rounded border border-secondary/35 bg-surface-blue text-primary hover:bg-primary-container/70 hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              title={`${t.role_current_label} ${activeRole.name[language]}`}
+            >
+              <span
+                className="material-symbols-outlined text-[18px] text-secondary shrink-0"
+                aria-hidden="true"
+              >
+                {activeRole.icon}
+              </span>
+              <span className="flex flex-col items-start leading-tight text-left">
+                <span className="font-label text-[11px] text-on-surface-variant">
+                  {activeRole.shortName[language]}
+                </span>
+                <span className="font-label text-label-sm text-primary inline-flex items-center gap-1">
+                  <span>{t.role_change_btn}</span>
+                  <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                    swap_horiz
+                  </span>
+                </span>
+              </span>
+            </button>
+            <div className="hidden xl:flex items-center gap-sm px-3 py-1.5 rounded bg-gov-green-container border border-gov-green/20 text-on-gov-green-container">
               <span className="material-symbols-outlined text-[20px] text-gov-green" aria-hidden="true">
                 eco
               </span>
@@ -433,6 +470,24 @@ export function PortalLayout({
               id="mobile-menu"
               className="portal-expand-fade lg:hidden py-sm border-t border-secondary"
             >
+              <div className="mb-sm pb-sm border-b border-secondary/70 flex items-center justify-between gap-sm px-md">
+                <span className="font-label text-label-sm text-primary-container truncate">
+                  {t.role_current_label} {activeRole.shortName[language]}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenRoleModal();
+                  }}
+                  className="portal-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface text-primary font-label text-label-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron"
+                >
+                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                    swap_horiz
+                  </span>
+                  <span>{t.role_change_btn}</span>
+                </button>
+              </div>
               <ul className="flex flex-col gap-xs">
                 <li>
                   <button

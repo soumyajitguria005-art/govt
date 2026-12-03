@@ -5,6 +5,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { PortalLayout } from './components/PortalLayout';
+import { RoleSelectionModal } from './components/RoleSelectionModal';
 import {
   CommunityProblemReport,
   FontScale,
@@ -15,6 +16,7 @@ import {
   PageRoute,
   translations,
 } from './data/portalData';
+import { UserRoleId, isValidRoleId } from './data/roleConfig';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { AboutPage } from './pages/AboutPage';
 import { ChallengeDetailPage, StudentProposal } from './pages/ChallengeDetailPage';
@@ -29,6 +31,7 @@ const STORAGE_KEYS = {
   fontScale: 'purba_medinipur_font_scale',
   problems: 'purba_medinipur_problems',
   proposals: 'purba_medinipur_proposals',
+  userRole: 'purba_medinipur_user_role',
 };
 
 function parseHashRoute(): NavigationParams {
@@ -103,6 +106,24 @@ export default function App() {
     }
   });
 
+  const [selectedRole, setSelectedRole] = useState<UserRoleId | null>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.userRole);
+      return isValidRoleId(saved) ? saved : null;
+    } catch {
+      return null;
+    }
+  });
+
+  const [roleModalOpen, setRoleModalOpen] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.userRole);
+      return !isValidRoleId(saved);
+    } catch {
+      return true;
+    }
+  });
+
   const [problems, setProblems] = useState<CommunityProblemReport[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.problems);
@@ -166,6 +187,15 @@ export default function App() {
       // ignore storage errors
     }
   }, [proposals]);
+
+  useEffect(() => {
+    if (!selectedRole) return;
+    try {
+      localStorage.setItem(STORAGE_KEYS.userRole, selectedRole);
+    } catch {
+      // ignore storage errors
+    }
+  }, [selectedRole]);
 
   const activeChallenge =
     INITIAL_CHALLENGES.find((c) => c.id === navState.challengeId) || INITIAL_CHALLENGES[0];
@@ -234,67 +264,95 @@ export default function App() {
     setProposals((prev) => [newProposal, ...prev]);
   }, []);
 
+  const handleConfirmRole = useCallback(
+    (roleId: UserRoleId) => {
+      setSelectedRole(roleId);
+      setRoleModalOpen(false);
+      handleNavigate({ route: 'home' });
+    },
+    [handleNavigate]
+  );
+
   const pageTransitionKey = `${navState.route}-${navState.challengeId || ''}`;
 
   return (
-    <PortalLayout
-      currentRoute={navState.route}
-      language={language}
-      fontScale={fontScale}
-      onLanguageChange={setLanguage}
-      onFontScaleChange={setFontScale}
-      onNavigate={handleNavigate}
-    >
-      <div key={pageTransitionKey} className="portal-page-enter">
-        {navState.route === 'home' && (
-          <HomePage
-            language={language}
-            challenges={INITIAL_CHALLENGES}
-            onNavigate={handleNavigate}
-          />
-        )}
+    <>
+      <PortalLayout
+        currentRoute={navState.route}
+        language={language}
+        fontScale={fontScale}
+        selectedRole={selectedRole}
+        onLanguageChange={setLanguage}
+        onFontScaleChange={setFontScale}
+        onOpenRoleModal={() => setRoleModalOpen(true)}
+        onNavigate={handleNavigate}
+      >
+        <div key={pageTransitionKey} className="portal-page-enter">
+          {navState.route === 'home' && (
+            <HomePage
+              language={language}
+              selectedRole={selectedRole}
+              challenges={INITIAL_CHALLENGES}
+              problems={problems}
+              proposals={proposals}
+              onOpenRoleModal={() => setRoleModalOpen(true)}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {navState.route === 'about' && (
-          <AboutPage language={language} onNavigate={handleNavigate} />
-        )}
+          {navState.route === 'about' && (
+            <AboutPage language={language} onNavigate={handleNavigate} />
+          )}
 
-        {navState.route === 'community-problems' && (
-          <CommunityProblemsPage
-            language={language}
-            problems={problems}
-            onAddProblem={handleAddProblem}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {navState.route === 'community-problems' && (
+            <CommunityProblemsPage
+              language={language}
+              problems={problems}
+              initialCategory={navState.category}
+              onAddProblem={handleAddProblem}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {navState.route === 'student-challenges' && (
-          <StudentChallengeMarketplacePage
-            language={language}
-            challenges={INITIAL_CHALLENGES}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {navState.route === 'student-challenges' && (
+            <StudentChallengeMarketplacePage
+              language={language}
+              challenges={INITIAL_CHALLENGES}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {navState.route === 'challenge-detail' && (
-          <ChallengeDetailPage
-            language={language}
-            challenge={activeChallenge}
-            proposals={proposals}
-            onSubmitProposal={handleSubmitProposal}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {navState.route === 'challenge-detail' && (
+            <ChallengeDetailPage
+              language={language}
+              challenge={activeChallenge}
+              proposals={proposals}
+              onSubmitProposal={handleSubmitProposal}
+              onNavigate={handleNavigate}
+            />
+          )}
 
-        {navState.route === 'knowledge-opportunities' && (
-          <KnowledgeOpportunitiesPage
-            language={language}
-            selectedCategory={navState.category}
-            onClearCategory={() => handleNavigate({ route: 'knowledge-opportunities' })}
-          />
-        )}
+          {navState.route === 'knowledge-opportunities' && (
+            <KnowledgeOpportunitiesPage
+              language={language}
+              selectedCategory={navState.category}
+              onClearCategory={() => handleNavigate({ route: 'knowledge-opportunities' })}
+            />
+          )}
 
-        {navState.route === 'contact' && <ContactPage language={language} />}
-      </div>
-    </PortalLayout>
+          {navState.route === 'contact' && <ContactPage language={language} />}
+        </div>
+      </PortalLayout>
+
+      <RoleSelectionModal
+        isOpen={roleModalOpen}
+        isFirstVisit={selectedRole === null}
+        currentRole={selectedRole}
+        language={language}
+        onLanguageChange={setLanguage}
+        onConfirmRole={handleConfirmRole}
+        onClose={selectedRole !== null ? () => setRoleModalOpen(false) : undefined}
+      />
+    </>
   );
 }

@@ -61,8 +61,8 @@ export function KnowledgeOpportunitiesPage({
           <p className="font-body text-body-lg text-on-surface-variant max-w-prose mb-md">
             {t.knowledge_subtitle}
           </p>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-md">
-            <div className="relative flex items-center max-w-xl w-full">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-md w-full">
+            <div className="relative flex items-center flex-1 w-full">
               <span
                 className="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none"
                 aria-hidden="true"

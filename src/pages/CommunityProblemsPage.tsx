@@ -15,15 +15,20 @@ import { localizeDigits } from '../i18n';
 interface CommunityProblemsPageProps {
   language: Language;
   problems: CommunityProblemReport[];
+  initialCategory?: string;
   onAddProblem: (report: Omit<CommunityProblemReport, 'id' | 'status'>) => void;
   onNavigate: (params: NavigationParams) => void;
 }
 
 type ProblemFormField = 'title' | 'category' | 'location' | 'description' | 'consent';
 
+const isValidProblemCategory = (value?: string): value is string =>
+  Boolean(value && PROBLEM_CATEGORIES.some((item) => item.value === value));
+
 export function CommunityProblemsPage({
   language,
   problems,
+  initialCategory,
   onAddProblem,
   onNavigate,
 }: CommunityProblemsPageProps) {
@@ -36,7 +41,9 @@ export function CommunityProblemsPage({
   const [voiceNoteSaved, setVoiceNoteSaved] = useState<string | null>(null);
 
   const [title, setTitle] = useState('');
-  const [category, setCategory] = useState('');
+  const [category, setCategory] = useState(() =>
+    isValidProblemCategory(initialCategory) ? initialCategory : ''
+  );
   const [location, setLocation] = useState('');
   const [description, setDescription] = useState('');
   const [attachmentName, setAttachmentName] = useState('');
@@ -45,6 +52,18 @@ export function CommunityProblemsPage({
   const [errors, setErrors] = useState<Partial<Record<ProblemFormField, boolean>>>({});
 
   const [statusFilter, setStatusFilter] = useState<'All' | ProblemStatus>('All');
+
+  useEffect(() => {
+    if (isValidProblemCategory(initialCategory)) {
+      setCategory(initialCategory);
+      setErrors((prev) => {
+        if (!prev.category) return prev;
+        const next = { ...prev };
+        delete next.category;
+        return next;
+      });
+    }
+  }, [initialCategory]);
 
   useEffect(() => {
     if (!isRecording) return;

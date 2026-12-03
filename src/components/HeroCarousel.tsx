@@ -8,22 +8,37 @@ interface HeroCarouselProps {
   slides: HeroSlide[];
   language: Language;
   intervalMs?: number;
+  initialSlideId?: string;
 }
 
 export function HeroCarousel({
   slides,
   language,
   intervalMs = 5000,
+  initialSlideId,
 }: HeroCarouselProps) {
   const t = translations[language];
   const reducedMotion = useReducedMotion();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const resolveSlideIndex = useCallback(
+    (slideId?: string) => {
+      if (!slideId) return 0;
+      const found = slides.findIndex((slide) => slide.id === slideId);
+      return found >= 0 ? found : 0;
+    },
+    [slides]
+  );
+
+  const [activeIndex, setActiveIndex] = useState(() => resolveSlideIndex(initialSlideId));
   const [direction, setDirection] = useState<'next' | 'prev'>('next');
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [manualInteractionTick, setManualInteractionTick] = useState(0);
   const [announceSlide, setAnnounceSlide] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setActiveIndex(resolveSlideIndex(initialSlideId));
+  }, [initialSlideId, resolveSlideIndex]);
 
   const totalSlides = slides.length;
   const isPaused = isHovered || isFocused || reducedMotion;
@@ -100,10 +115,6 @@ export function HeroCarousel({
   };
 
   const currentSlide = slides[activeIndex];
-  const slideNumberText = `${localizeDigits(activeIndex + 1, language)} / ${localizeDigits(
-    totalSlides,
-    language
-  )}`;
 
   return (
     <div
@@ -146,9 +157,9 @@ export function HeroCarousel({
           );
         })}
 
-        {/* Measured contrast scrim for caption & dots */}
+        {/* Subtle bottom scrim for dot legibility */}
         <div
-          className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/45 to-transparent z-20 pointer-events-none"
+          className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 to-transparent z-20 pointer-events-none"
           aria-hidden="true"
         />
 
@@ -175,48 +186,34 @@ export function HeroCarousel({
           </span>
         </button>
 
-        {/* Bottom Caption & Slide Indicators */}
-        <div className="absolute inset-x-0 bottom-0 z-30 px-4 sm:px-5 pb-3.5 pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
-          <div className="min-w-0 max-w-lg text-white">
-            <p className="font-title text-title-md text-white leading-snug">
-              {currentSlide.title[language]}
-            </p>
-            <p className="font-body text-label-md text-white/90 line-clamp-2 mt-0.5">
-              {currentSlide.caption[language]}
-            </p>
-          </div>
-
-          <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-            <span className="font-label text-label-sm text-white/85 tabular-nums">
-              {slideNumberText}
-            </span>
-            <div className="flex items-center gap-1.5" role="tablist" aria-label={t.carousel_region_label}>
-              {slides.map((slide, index) => {
-                const isSelected = index === activeIndex;
-                return (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    aria-label={`${t.carousel_goto_prefix} ${localizeDigits(
-                      index + 1,
-                      language
-                    )} ${t.carousel_of} ${localizeDigits(totalSlides, language)}: ${
-                      slide.title[language]
-                    }`}
-                    onClick={() =>
-                      goToSlide(index, index >= activeIndex ? 'next' : 'prev', true)
-                    }
-                    className={`h-2.5 rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron ${
-                      isSelected
-                        ? 'w-6 bg-saffron'
-                        : 'w-2.5 bg-white/65 hover:bg-white'
-                    }`}
-                  />
-                );
-              })}
-            </div>
+        {/* Slide Indicator Dots */}
+        <div className="absolute inset-x-0 bottom-0 z-30 px-4 pb-3.5 flex items-center justify-center">
+          <div className="flex items-center gap-1.5" role="tablist" aria-label={t.carousel_region_label}>
+            {slides.map((slide, index) => {
+              const isSelected = index === activeIndex;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-label={`${t.carousel_goto_prefix} ${localizeDigits(
+                    index + 1,
+                    language
+                  )} ${t.carousel_of} ${localizeDigits(totalSlides, language)}: ${
+                    slide.title[language]
+                  }`}
+                  onClick={() =>
+                    goToSlide(index, index >= activeIndex ? 'next' : 'prev', true)
+                  }
+                  className={`h-2.5 rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron ${
+                    isSelected
+                      ? 'w-6 bg-saffron'
+                      : 'w-2.5 bg-white/75 hover:bg-white'
+                  }`}
+                />
+              );
+            })}
           </div>
         </div>
       </div>

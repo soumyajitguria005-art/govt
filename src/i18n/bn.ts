@@ -311,4 +311,38 @@ export const bn: TranslationDictionary = {
   contact_field_message_placeholder: 'আপনার বার্তা বা সহায়তার অনুরোধ লিখুন...',
   contact_submit_btn: 'অনুসন্ধান জমা দিন',
   contact_submitting_btn: 'পাঠানো হচ্ছে...',
+
+  // Role Selection Modal & Personalised Dashboard
+  role_modal_eyebrow: 'ব্যক্তিগতকৃত নাগরিক পোর্টাল',
+  role_modal_heading: 'পূর্ব মেদিনীপুর নিডস-টু-অ্যাকশন নেটওয়ার্কে স্বাগতম',
+  role_modal_subtitle:
+    'আপনার জন্য প্রাসঙ্গিক পরিষেবা, তথ্য ও সুযোগ দেখতে আপনার ভূমিকা নির্বাচন করুন।',
+  role_modal_selected_label: 'নির্বাচিত ভূমিকা:',
+  role_modal_none_selected: 'এগিয়ে যেতে উপরের যেকোনো একটি ভূমিকা নির্বাচন করুন',
+  role_modal_change_note: 'আপনি যেকোনো সময় আপনার নির্বাচিত ভূমিকা পরিবর্তন করতে পারবেন।',
+  role_modal_continue: 'এগিয়ে যান',
+  role_modal_cancel: 'বাতিল করুন',
+  role_modal_close_aria: 'ভূমিকা নির্বাচন বন্ধ করুন',
+  role_modal_dialog_aria: 'আপনার পোর্টালের ভূমিকা নির্বাচন করুন',
+  role_welcome_prefix: 'স্বাগতম,',
+  role_change_btn: 'ভূমিকা পরিবর্তন করুন',
+  role_current_label: 'ভূমিকা:',
+  role_recommended_heading: 'আপনার ভূমিকার জন্য প্রস্তাবিত সংস্থান',
+  role_recommended_subtitle:
+    'আপনার প্রয়োজন অনুযায়ী অগ্রাধিকারপ্রাপ্ত যাচাইকৃত নির্দেশিকা, সরকারি প্রকল্প ও জেলা সহায়তা দপ্তর।',
+  role_recommended_view_all: 'সমস্ত সংস্থান দেখুন',
+  role_challenges_heading: 'প্রাসঙ্গিক যাচাইকৃত কমিউনিটি চ্যালেঞ্জ',
+  role_challenges_subtitle:
+    'ছাত্র-ছাত্রীদের উদ্ভাবন ও কমিউনিটি সহযোগিতার জন্য উন্মুক্ত যাচাইকৃত জেলা সমস্যা।',
+  role_student_proposals_count: 'আপনার জমা দেওয়া দলের প্রস্তাবনা:',
+  role_officer_stats_heading: 'সর্বজনীন কমিউনিটি সমস্যা তালিকার সংক্ষিপ্ত চিত্র',
+  role_officer_stats_total: 'মোট সর্বজনীন প্রতিবেদন',
+  role_officer_stats_verified: 'যাচাইকৃত চ্যালেঞ্জ',
+  role_officer_stats_review: 'পর্যালোচনাধীন',
+  role_officer_stats_submitted: 'নতুন জমা পড়া',
+  role_officer_auth_heading: 'সুরক্ষিত নথি ও প্রশাসনিক নিয়ন্ত্রণ',
+  role_officer_auth_body:
+    'এই ভূমিকাটি কেবল সর্বজনীন সমন্বয় বিবরণ প্রদর্শন করে। সংবেদনশীল প্রতিবেদন, ব্যক্তিগত যোগাযোগের তথ্য, যাচাইকরণ অনুমোদন এবং মডারেশন কার্যক্রমের জন্য অনুমোদিত বিভাগীয় প্রমাণীকরণ ও ভূমিকা-ভিত্তিক অনুমতি আবশ্যক।',
+  role_officer_auth_badge: 'মডারেশনের জন্য অনুমোদিত লগইন আবশ্যক',
+  role_shared_network_cta: 'কমিউনিটি চাহিদা কীভাবে ছাত্র উদ্ভাবনের সাথে যুক্ত হয় তা দেখুন',
 };
